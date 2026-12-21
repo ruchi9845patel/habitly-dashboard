@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +9,7 @@
 </head>
 <body>
   <main class="app">
+
     <header>
       <p class="eyebrow">YOUR DAILY COMPANION</p>
       <h1>Habitly</h1>
@@ -20,23 +22,93 @@
       <small id="quote-author"></small>
     </section>
 
+    <!-- Daily Statistics -->
     <section class="stats">
-      <div class="stat"><strong id="total-count">0</strong><span>Total habits</span></div>
-      <div class="stat"><strong id="completed-count">0</strong><span>Completed</span></div>
-      <div class="stat"><strong id="progress">0%</strong><span>Daily progress</span></div>
+      <div class="stat">
+        <strong id="total-count">0</strong>
+        <span>Total habits</span>
+      </div>
+
+      <div class="stat">
+        <strong id="completed-count">0</strong>
+        <span>Completed</span>
+      </div>
+
+      <div class="stat">
+        <strong id="progress">0%</strong>
+        <span>Daily progress</span>
+      </div>
     </section>
 
+    <!-- Week 3 Summary Stats -->
+    <section class="stats">
+      <div class="stat">
+        <strong id="best-streak">0</strong>
+        <span>Best streak</span>
+      </div>
+
+      <div class="stat">
+        <strong id="weekly-rate">0%</strong>
+        <span>Weekly Habit Coverage</span>
+      </div>
+    </section>
+
+    <!-- Weekly Chart -->
+    <section class="habit-section">
+      <h2>Weekly Overview</h2>
+      <p>Habit completion in the last 7 days</p>
+      <div id="weekly-chart" class="weekly-chart"></div>
+    </section>
+
+    <!-- Today's Habits -->
     <section class="habit-section">
       <h2>Today's habits</h2>
+
       <form id="habit-form">
-        <input id="habit-input" type="text" placeholder="Add a new habit..." maxlength="60" required>
+        <input
+          id="habit-input"
+          type="text"
+          placeholder="Add a new habit..."
+          maxlength="60"
+          required
+        >
         <button type="submit">Add habit</button>
       </form>
+
+      <!-- Habit Filters -->
+      <div class="filters">
+
+        <button type="button" class="filter-btn active" data-filter="all">
+          All
+        </button>
+
+        <button type="button" class="filter-btn" data-filter="done">
+          Done Today
+        </button>
+
+        <button type="button" class="filter-btn" data-filter="pending">
+          Pending
+        </button>
+
+      </div>
+
       <ul id="habit-list"></ul>
-      <p id="empty-message" class="empty">No habits yet. Add your first habit above!</p>
+
+      <p id="empty-message" class="empty">
+        No habits yet. Add your first habit above!
+      </p>
+
+      <p id="filter-empty" class="empty" hidden>
+        No habits match this filter.
+      </p>
+
     </section>
+
     <footer>Made with care · Habitly</footer>
+
   </main>
+
   <script src="script.js"></script>
 </body>
 </html>
+

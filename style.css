@@ -1,32 +1,297 @@
-* { box-sizing: border-box; }
-:root { font-family: Arial, sans-serif; color: #29243b; background: #f5f2ff; }
-body { margin: 0; padding: 32px 16px; }
-.app { max-width: 760px; margin: auto; }
-header { text-align: center; margin: 12px 0 28px; }
-h1 { margin: 5px 0; color: #7053c6; font-size: 42px; }
-.subtitle { color: #77718a; margin-top: 6px; }
-.eyebrow { color: #8b77c9; font-size: 11px; letter-spacing: 2px; font-weight: bold; }
-.quote-card, .habit-section, .stat { background: white; border-radius: 16px; box-shadow: 0 8px 28px #34205b12; }
-.quote-card { padding: 22px 26px; margin-bottom: 18px; }
-#quote { font-size: 18px; line-height: 1.5; margin: 10px 0; }
-#quote-author { color: #817b91; }
-.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px; }
-.stat { padding: 18px 12px; text-align: center; }
-.stat strong { display: block; color: #7053c6; font-size: 26px; }
-.stat span { color: #817b91; font-size: 12px; }
-.habit-section { padding: 24px; }
-h2 { margin: 0 0 18px; }
-form { display: flex; gap: 10px; }
-input { flex: 1; min-width: 0; border: 1px solid #ddd6f0; border-radius: 10px; padding: 13px; font-size: 15px; outline-color: #8b77c9; }
-button { border: 0; border-radius: 10px; padding: 0 18px; color: white; background: #7053c6; font-weight: bold; cursor: pointer; }
-button:hover { background: #5c40ae; }
-ul { list-style: none; padding: 0; margin: 18px 0 0; }
-.habit { display: flex; align-items: center; gap: 12px; padding: 13px 4px; border-bottom: 1px solid #eeeaf6; }
-.habit span { flex: 1; overflow-wrap: anywhere; }
-.habit.done span { color: #999; text-decoration: line-through; }
-.habit input[type=checkbox] { flex: none; width: 18px; height: 18px; accent-color: #7053c6; }
-.delete { background: #f3effb; color: #7053c6; padding: 8px 12px; }
-.delete:hover { background: #e8e0f8; }
-.empty { color: #8a8498; text-align: center; padding: 20px 0 4px; }
-footer { text-align: center; color: #9a94a8; font-size: 12px; padding: 24px; }
-@media (max-width: 520px) { body { padding: 18px 12px; } .stats { gap: 7px; } .stat { padding: 14px 5px; } .stat strong { font-size: 22px; } .habit-section { padding: 18px; } form { flex-direction: column; } button { padding: 13px; } }
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    font-family: Arial, sans-serif;
+    color: #29243b;
+    background: #f5f2ff;
+}
+
+body {
+    margin: 0;
+    padding: 32px 16px;
+}
+
+.app {
+    max-width: 760px;
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    margin: 12px 0 28px;
+}
+
+h1 {
+    margin: 5px 0;
+    color: #7053c6;
+    font-size: 42px;
+}
+
+.subtitle {
+    color: #77718a;
+    margin-top: 6px;
+}
+
+.eyebrow {
+    color: #8b77c9;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+/* Cards */
+.quote-card,
+.habit-section,
+.stat,
+.chart-section {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 28px #34205b12;
+}
+
+.quote-card {
+    padding: 22px 26px;
+    margin-bottom: 18px;
+}
+
+#quote {
+    font-size: 18px;
+    line-height: 1.5;
+    margin: 10px 0;
+}
+
+#quote-author {
+    color: #817b91;
+}
+
+/* Statistics */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.stat {
+    padding: 18px 12px;
+    text-align: center;
+}
+
+.stat strong {
+    display: block;
+    color: #7053c6;
+    font-size: 26px;
+}
+
+.stat span {
+    color: #817b91;
+    font-size: 12px;
+}
+
+/* Habit section */
+.habit-section {
+    padding: 24px;
+}
+
+h2 {
+    margin: 0 0 18px;
+}
+
+form {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #ddd6f0;
+    border-radius: 10px;
+    padding: 13px;
+    font-size: 15px;
+    outline-color: #8b77c9;
+}
+
+button {
+    border: 0;
+    border-radius: 10px;
+    padding: 0 18px;
+    color: white;
+    background: #7053c6;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #5c40ae;
+}
+
+/* Filters */
+.filters {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 9px 16px;
+    background: #f3effb;
+    color: #7053c6;
+    border: 1px solid #e8e0f8;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #7053c6;
+    color: white;
+}
+
+/* Habit list */
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0 0;
+}
+
+.habit {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 4px;
+    border-bottom: 1px solid #eeeaf6;
+}
+
+.habit span {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.habit.done span {
+    color: #999;
+    text-decoration: line-through;
+}
+
+.habit input[type="checkbox"] {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    accent-color: #7053c6;
+}
+
+.delete {
+    background: #f3effb;
+    color: #7053c6;
+    padding: 8px 12px;
+}
+
+.delete:hover {
+    background: #e8e0f8;
+}
+
+.empty {
+    color: #8a8498;
+    text-align: center;
+    padding: 20px 0 4px;
+}
+
+/* Weekly chart */
+.chart-section {
+    padding: 24px;
+    margin-top: 18px;
+}
+
+.weekly-chart {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-end;
+    gap: 12px;
+    min-height: 180px;
+    padding: 20px 8px 5px;
+}
+
+.chart-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex: 1;
+    height: 150px;
+}
+
+.chart-bar {
+    width: 24px;
+    min-height: 4px;
+    background: #8b77c9;
+    border-radius: 6px 6px 0 0;
+    transition: height 0.3s ease;
+}
+
+.chart-day span {
+    color: #817b91;
+    font-size: 12px;
+}
+
+.chart-day strong {
+    color: #7053c6;
+    font-size: 12px;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    color: #9a94a8;
+    font-size: 12px;
+    padding: 24px;
+}
+
+/* Responsive design */
+@media (max-width: 650px) {
+    .stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 520px) {
+    body {
+        padding: 18px 12px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 7px;
+    }
+
+    .stat {
+        padding: 14px 5px;
+    }
+
+    .stat strong {
+        font-size: 22px;
+    }
+
+    .habit-section,
+    .chart-section {
+        padding: 18px;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    button {
+        padding: 13px;
+    }
+
+    .weekly-chart {
+        gap: 5px;
+    }
+
+    .chart-bar {
+        width: 18px;
+    }
+}
