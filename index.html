@@ -2,113 +2,147 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Habitly - Daily Habit Tracker</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f2ff">
+    <title>Habitly - Daily Habit Tracker</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app">
 
-    <header>
-      <p class="eyebrow">YOUR DAILY COMPANION</p>
-      <h1>Habitly</h1>
-      <p class="subtitle">Small steps. Big changes.</p>
-    </header>
+    <main class="app">
 
-    <section class="quote-card">
-      <p class="eyebrow">DAILY INSPIRATION</p>
-      <p id="quote">Loading today's quote...</p>
-      <small id="quote-author"></small>
-    </section>
+        <header>
+            <p class="eyebrow">YOUR DAILY COMPANION</p>
+            <h1>Habitly</h1>
+            <p class="subtitle">Small steps. Big changes.</p>
 
-    <!-- Daily Statistics -->
-    <section class="stats">
-      <div class="stat">
-        <strong id="total-count">0</strong>
-        <span>Total habits</span>
-      </div>
+            <button
+                id="theme-toggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Switch to dark mode"
+                aria-pressed="false">
+                🌙 Dark Mode
+            </button>
+        </header>
 
-      <div class="stat">
-        <strong id="completed-count">0</strong>
-        <span>Completed</span>
-      </div>
+        <!-- Daily Inspiration -->
+        <section class="quote-card">
+            <p class="eyebrow">DAILY INSPIRATION</p>
+            <p id="quote">Loading today's quote...</p>
+            <small id="quote-author"></small>
+        </section>
 
-      <div class="stat">
-        <strong id="progress">0%</strong>
-        <span>Daily progress</span>
-      </div>
-    </section>
+        <!-- Daily Statistics -->
+        <section class="stats">
+            <div class="stat">
+                <strong id="total-count">0</strong>
+                <span>Total habits</span>
+            </div>
 
-    <!-- Week 3 Summary Stats -->
-    <section class="stats">
-      <div class="stat">
-        <strong id="best-streak">0</strong>
-        <span>Best streak</span>
-      </div>
+            <div class="stat">
+                <strong id="completed-count">0</strong>
+                <span>Completed</span>
+            </div>
 
-      <div class="stat">
-        <strong id="weekly-rate">0%</strong>
-        <span>Weekly Habit Coverage</span>
-      </div>
-    </section>
+            <div class="stat">
+                <strong id="progress">0%</strong>
+                <span>Daily progress</span>
+            </div>
+        </section>
 
-    <!-- Weekly Chart -->
-    <section class="habit-section">
-      <h2>Weekly Overview</h2>
-      <p>Habit completion in the last 7 days</p>
-      <div id="weekly-chart" class="weekly-chart"></div>
-    </section>
+        <!-- Weekly Statistics -->
+        <section class="stats">
+            <div class="stat">
+                <strong id="best-streak">0</strong>
+                <span>Best streak</span>
+            </div>
 
-    <!-- Today's Habits -->
-    <section class="habit-section">
-      <h2>Today's habits</h2>
+            <div class="stat">
+                <strong id="weekly-rate">0%</strong>
+                <span>Weekly Habit Coverage</span>
+            </div>
+        </section>
 
-      <form id="habit-form">
-        <input
-          id="habit-input"
-          type="text"
-          placeholder="Add a new habit..."
-          maxlength="60"
-          required
-        >
-        <button type="submit">Add habit</button>
-      </form>
+        <!-- Weekly Chart -->
+        <section class="habit-section chart-section">
+            <h2>Weekly Overview</h2>
+            <p>Habit completion in the last 7 days</p>
 
-      <!-- Habit Filters -->
-      <div class="filters">
+            <div
+                id="weekly-chart"
+                class="weekly-chart"
+                aria-label="Weekly habit completion chart">
+            </div>
+        </section>
 
-        <button type="button" class="filter-btn active" data-filter="all">
-          All
-        </button>
+        <!-- Today's Habits -->
+        <section class="habit-section">
 
-        <button type="button" class="filter-btn" data-filter="done">
-          Done Today
-        </button>
+            <h2>Today's habits</h2>
 
-        <button type="button" class="filter-btn" data-filter="pending">
-          Pending
-        </button>
+            <form id="habit-form">
+                <input
+                    id="habit-input"
+                    type="text"
+                    placeholder="Add a new habit..."
+                    maxlength="60"
+                    aria-label="New habit name"
+                    required
+                >
 
-      </div>
+                <button type="submit">Add habit</button>
+            </form>
 
-      <ul id="habit-list"></ul>
+            <!-- Filters -->
+            <div class="filters" aria-label="Filter habits">
 
-      <p id="empty-message" class="empty">
-        No habits yet. Add your first habit above!
-      </p>
+                <button
+                    type="button"
+                    class="filter-btn active"
+                    data-filter="all"
+                    aria-pressed="true">
+                    All
+                </button>
 
-      <p id="filter-empty" class="empty" hidden>
-        No habits match this filter.
-      </p>
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="done"
+                    aria-pressed="false">
+                    Done Today
+                </button>
 
-    </section>
+                <button
+                    type="button"
+                    class="filter-btn"
+                    data-filter="pending"
+                    aria-pressed="false">
+                    Pending
+                </button>
 
-    <footer>Made with care · Habitly</footer>
+            </div>
 
-  </main>
+            <ul id="habit-list" aria-live="polite"></ul>
 
-  <script src="script.js"></script>
+            <p id="empty-message" class="empty">
+                No habits yet. Add your first habit above!
+            </p>
+
+            <p id="filter-empty" class="empty" hidden>
+                No habits match this filter.
+            </p>
+
+        </section>
+
+        <footer>
+            Made with care · Habitly
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
-
